@@ -8,13 +8,12 @@ HOMEPAGE="https://github.com/ubavic/srb-id-pkcs11"
 EGIT_REPO_URI="https://github.com/ubavic/srb-id-pkcs11.git"
 
 declare -g -r -A ZBS_DEPENDENCIES=(
-	[base-0.1.0-rhH4pnYnBQAwcgeqIX63Yqx2TsUr5ubNf8jYE5BhE4Dn.tar.gz]='https://github.com/kofi-q/base-z/archive/fd20656c029dff054bb19d7da65291624ff23865.tar.gz'
-	[pcsc-0.1.0-sAX2fnAiBgAsMiOGdcAebgI55RHphGaBCQbx4m_P9xtU.tar.gz]='https://github.com/kofi-q/pcsc-z/archive/72ca6c7a07f4ec7d42dee3502b7ccdb5993b3858.tar.gz'
+	[base-0.1.0-rhH4pnQtBQAnE-Gqr4QxkvJZ-HVzjbE8H7vXVg8kRBLI.tar.gz]='https://github.com/kofi-q/base-z/archive/347191af7460c414dd6af5bb277e095259e33043.tar.gz'
+	[pcsc-0.1.0-sAX2ftQhBgA4eIzZcQ6-puQh0NJ_iwTVdqSs6nHw7AjF.tar.gz]='https://github.com/ubavic/pcsc-z/archive/93a8112734f30f2c8866434302819415b822edf4.tar.gz'
 )
 
-PKCS11_BASE_URI="https://docs.oasis-open.org/pkcs11/pkcs11-base/v2.40/errata01/os/include/pkcs11-v2.40"
-
-ZIG_SLOT="0.15"
+ZIG_SLOT="0.17"
+ZIG_NEEDS_LLVM=1
 inherit zig git-r3
 
 LICENSE="Unlicense"
@@ -22,35 +21,14 @@ SLOT="0"
 KEYWORDS=""
 IUSE=""
 
-BDEPEND="dev-lang/zig"
 DEPEND="sys-apps/pcsc-lite"
 RDEPEND="${DEPEND}"
 
-SRC_URI="
-	${ZBS_DEPENDENCIES_SRC_URI}
-	${PKCS11_BASE_URI}/pkcs11.h -> pkcs11-v2.40-pkcs11.h
-	${PKCS11_BASE_URI}/pkcs11f.h -> pkcs11-v2.40-pkcs11f.h
-	${PKCS11_BASE_URI}/pkcs11t.h -> pkcs11-v2.40-pkcs11t.h
-"
-
-PATCHES=(
-	"${FILESDIR}/no-download-headers.patch"
-)
+SRC_URI="${ZBS_DEPENDENCIES_SRC_URI}"
 
 src_unpack() {
 	git-r3_src_unpack
 	zig_src_unpack
-}
-
-src_prepare() {
-	zig_src_prepare
-
-	# Copy PKCS#11 headers to source tree
-	local pkcs11_dir="${S}/include"
-	mkdir -p "${pkcs11_dir}" || die
-	cp "${DISTDIR}/pkcs11-v2.40-pkcs11.h" "${pkcs11_dir}/pkcs11.h" || die
-	cp "${DISTDIR}/pkcs11-v2.40-pkcs11f.h" "${pkcs11_dir}/pkcs11f.h" || die
-	cp "${DISTDIR}/pkcs11-v2.40-pkcs11t.h" "${pkcs11_dir}/pkcs11t.h" || die
 }
 
 pkg_postinst() {

@@ -67,7 +67,7 @@ SLOT="0"
 #            the wheel.
 #
 # At least one of these must be enabled. Shell completions and the
-# Python client and image builder libraries follow their own flags below.
+# Python client libraries follow their own flags below.
 _CORVUS_COMPONENTS="+admin bash-completion +cli +daemon fish-completion +netd +node +python spice vde +virtfs +tpm +web webdav zsh-completion"
 _CORVUS_DB_BACKENDS="+postgres +sqlite"
 
