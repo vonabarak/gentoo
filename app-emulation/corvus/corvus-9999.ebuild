@@ -121,6 +121,7 @@ COMMON_RDEPEND="
 			>=dev-python/cryptography-42[${PYTHON_USEDEP}]
 			>=dev-python/click-8[${PYTHON_USEDEP}]
 			>=dev-python/jinja2-3[${PYTHON_USEDEP}]
+			dev-python/psycopg:0[${PYTHON_USEDEP}]
 		')
 	)
 	web? (
